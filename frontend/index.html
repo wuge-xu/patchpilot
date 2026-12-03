@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PatchPilot — Autonomous Multi-Agent Code Verification & Self-Healing Engine</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-badge">⚡</div>
+      <div>
+        <h1>PatchPilot <span class="tag">AUTONOMOUS MULTI-AGENT ENGINE</span></h1>
+        <p class="subtitle">Deterministic AST/CWE Triage · Parallel Specialist Agents · Anti-Tamper Guard · Isolated Pytest Self-Healing Loop</p>
+      </div>
+    </div>
+    <div class="status-pills">
+      <span id="provider-pill" class="pill pill-info">Provider: Checking...</span>
+      <span id="health-pill" class="pill pill-ok">● Engine Online</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT SIDEBAR: LAUNCHPAD + HISTORY -->
+    <aside class="sidebar">
+      <section class="card">
+        <div class="card-head">
+          <h2>Launch Healing Sprint</h2>
+        </div>
+
+        <div class="mode-tabs">
+          <button class="mode-btn active" data-mode="benchmark">Benchmarks</button>
+          <button class="mode-btn" data-mode="github">GitHub URL</button>
+          <button class="mode-btn" data-mode="custom">Custom Code</button>
+        </div>
+
+        <!-- Mode 1: Benchmarks -->
+        <div id="pane-benchmark" class="mode-pane active">
+          <div id="benchmark-list" class="bench-list">Loading benchmarks...</div>
+        </div>
+
+        <!-- Mode 2: GitHub URL -->
+        <div id="pane-github" class="mode-pane">
+          <label class="field-label">Public Python GitHub Repository URL</label>
+          <input id="github-url-input" type="url" placeholder="https://github.com/owner/repo" />
+          <p class="hint">Fetches up to 8 Python source & test files, runs deterministic CWE/AST scan + sandbox verification.</p>
+        </div>
+
+        <!-- Mode 3: Custom Code -->
+        <div id="pane-custom" class="mode-pane">
+          <label class="field-label">Module (`solution.py`)</label>
+          <textarea id="custom-code" rows="6" spellcheck="false">def divide_items(total: float, count: int) -> float:
+    return total / count
+</textarea>
+          <label class="field-label">Unit Test (`test_solution.py`)</label>
+          <textarea id="custom-test" rows="5" spellcheck="false">import pytest
+from solution import divide_items
+
+def test_handles_zero():
+    with pytest.raises(ValueError):
+        divide_items(10, 0)
+</textarea>
+        </div>
+
+        <div class="controls-row">
+          <div>
+            <label class="field-label">Max Self-Heal Rounds</label>
+            <select id="max-rounds">
+              <option value="2">2 Rounds</option>
+              <option value="3" selected>3 Rounds (Recommended)</option>
+              <option value="4">4 Rounds</option>
+            </select>
+          </div>
+          <label class="checkbox-wrap" title="Anti-Test-Tampering Guard prevents LLM from modifying test_*.py">
+            <input id="anti-tamper" type="checkbox" checked />
+            <span>Anti-Tamper Guard</span>
+          </label>
+        </div>
+
+        <details class="advanced-box">
+          <summary>Optional: Override LLM API Key / Model</summary>
+          <input id="api-key-override" type="password" placeholder="Optional API Key (defaults to server env)" />
+          <input id="base-url-override" type="text" placeholder="Base URL (e.g. https://api.deepseek.com)" />
+          <input id="model-override" type="text" placeholder="Model (e.g. deepseek-chat)" />
+        </details>
+
+        <button id="launch-btn" class="btn-primary">🚀 Launch Autonomous Self-Healing</button>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Run Ledger (SQLite)</h2>
+          <button id="refresh-runs-btn" class="btn-ghost">↻</button>
+        </div>
+        <div id="run-history" class="history-list">No runs yet.</div>
+      </section>
+    </aside>
+
+    <!-- RIGHT WORKSPACE: LIVE DAG + TELEMETRY + INSPECTOR -->
+    <section class="workspace">
+      <!-- Multi-Agent DAG Visualizer -->
+      <div class="card dag-card">
+        <div class="card-head">
+          <h2 id="active-run-title">Multi-Agent Orchestration DAG</h2>
+          <span id="active-run-badge" class="pill pill-muted">IDLE</span>
+        </div>
+        <div class="dag-grid">
+          <div class="dag-node" id="node-triage">
+            <div class="node-step">STAGE 1</div>
+            <div class="node-title">Deterministic Triage</div>
+            <div class="node-sub">AST + CWE + Initial Pytest</div>
+          </div>
+          <div class="dag-arrow">→</div>
+          <div class="dag-parallel">
+            <div class="dag-node" id="node-security">
+              <div class="node-step">STAGE 2A · PARALLEL</div>
+              <div class="node-title">Security Auditor Agent</div>
+              <div class="node-sub">OWASP / CWE Exploit Trace</div>
+            </div>
+            <div class="dag-node" id="node-logic">
+              <div class="node-step">STAGE 2B · PARALLEL</div>
+              <div class="node-title">Logic Hunter Agent</div>
+              <div class="node-sub">Invariants & Edge Cases</div>
+            </div>
+          </div>
+          <div class="dag-arrow">→</div>
+          <div class="dag-node" id="node-synth">
+            <div class="node-step">STAGE 3 · BOUNDED LOOP</div>
+            <div class="node-title">Patch Synthesizer</div>
+            <div class="node-sub">Surgical Diff + Anti-Tamper</div>
+          </div>
+          <div class="dag-arrow">→</div>
+          <div class="dag-node" id="node-sandbox">
+            <div class="node-step">STAGE 4 · VERIFY</div>
+            <div class="node-title">Isolated Sandbox</div>
+            <div class="node-sub">Real Pytest + CWE Re-Scan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Metrics Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Pytest Verification</div>
+          <div id="kpi-tests" class="kpi-val">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Security CWE Findings</div>
+          <div id="kpi-sec" class="kpi-val">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Self-Healing Rounds</div>
+          <div id="kpi-rounds" class="kpi-val">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Wall Latency</div>
+          <div id="kpi-latency" class="kpi-val">—</div>
+        </div>
+      </div>
+
+      <!-- Deep Inspection Tabs -->
+      <div class="card inspector-card">
+        <div class="inspector-tabs">
+          <button class="tab-btn active" data-tab="trace">Live Agent Trace</button>
+          <button class="tab-btn" data-tab="diff">Unified Patch Diff</button>
+          <button class="tab-btn" data-tab="findings">CWE & Agent Findings</button>
+          <button class="tab-btn" data-tab="terminal">Sandbox Pytest Output</button>
+          <button id="download-patch-btn" class="btn-ghost push-right" disabled>⬇ Download .patch</button>
+        </div>
+
+        <div id="tab-trace" class="tab-pane active">
+          <div id="trace-log" class="trace-list">
+            <div class="empty-state">Select a benchmark on the left and click <strong>Launch Autonomous Self-Healing</strong> to watch the multi-agent loop run live.</div>
+          </div>
+        </div>
+
+        <div id="tab-diff" class="tab-pane">
+          <pre id="diff-view" class="code-view">No patch generated yet.</pre>
+        </div>
+
+        <div id="tab-findings" class="tab-pane">
+          <div id="findings-view" class="findings-list">No findings yet.</div>
+        </div>
+
+        <div id="tab-terminal" class="tab-pane">
+          <pre id="terminal-view" class="terminal-view">Sandbox terminal idle.</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+# PatchPilot — Autonomous Multi-Agent Code Verification & Self-Healing Patch Engine
+
+> Built for the **Zyrelyx Global AI Hackathon (Dec 1 – Dec 7, 2026)**.
+
+PatchPilot is a closed-loop, multi-agent engineering system that diagnoses security vulnerabilities and failing invariants in Python codebases, synthesizes minimal surgical patches, prevents LLM test-tampering, and **verifies every fix inside an isolated `pytest` sandbox with bounded self-healing retries**.
+
+## Why PatchPilot Is Not a Generic LLM Wrapper
+
+1. **Deterministic Verification Before & After Generation**: Every run executes real Python AST complexity analysis, deterministic CWE static security scanning (`CWE-89`, `CWE-22`, `CWE-94`, `CWE-78`, `CWE-208`, `CWE-327`, `CWE-502`), and real `pytest` runs inside a scrubbed temporary sandbox.
+2. **Anti-Test-Tampering Guard**: LLMs frequently "cheat" by weakening or deleting failing assertions. PatchPilot intercepts and blocks unauthorized modifications to `test_*.py` / `*_test.py`, path traversal keys, empty overwrites, and syntax-invalid patches before execution.
+3. **Host-Secret Scrubbed Sandbox**: Subprocess execution strips all host environment variables (`LLM_API_KEY`, `GITHUB_TOKEN`, etc.) so untrusted repositories cannot exfiltrate credentials.
+4. **Parallel Specialist DAG + Structured Failure Memory**: Security Auditor and Logic Hunter agents run concurrently (`asyncio.gather`), feeding structured diagnostics into a bounded self-healing loop (max 3 rounds) that retains exact traceback deltas and remaining CWEs across retries.
+5. **Live SSE War Room & Persistent SQLite Ledger**: Streams real-time agent state transitions over Server-Sent Events (SSE), renders syntax-colored unified diffs with `.patch` export, and persists every run to SQLite.
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    U["Web UI / REST API / GitHub URL"] --> T["Stage 1: Deterministic Triage (AST + CWE + Pytest)"]
+    T --> S1["Stage 2A: Security Auditor Agent"]
+    T --> S2["Stage 2B: Logic Hunter Agent"]
+    S1 & S2 --> P["Stage 3: Patch Synthesizer + Anti-Tamper Guard"]
+    P --> V["Stage 4: Scrubbed Pytest Sandbox + CWE Re-Scan"]
+    V -- "Failed / CWEs remain (Structured Failure Memory)" --> P
+    V -- "100% Pass & 0 CWEs" --> D["Verified Unified Diff + SQLite Ledger + Live SSE"]
+```
+
+## Measured Verification Results (Live DeepSeek API + Automated Suite)
+
+| Benchmark | Initial Tests | Healed Tests | Initial CWEs | Final CWEs | Convergence |
+|---|---:|---:|---:|---:|---|
+| **FinTech Payment Ledger** (`CWE-89`, float drift, overdraft) | `0 / 5` | **`5 / 5`** | `4` | **`0`** | 1 round (~15s live) |
+| **Auth & Document Vault** (`CWE-22`, `CWE-94`, `CWE-208`, `CWE-327`) | `1 / 5` | **`5 / 5`** | `4` | **`0`** | 1 round |
+| **Sliding-Window Rate Limiter & LRU Cache** | `0 / 4` | **`4 / 4`** | `0` | **`0`** | 1 round |
+
+## Quick Start
+
+```bash
+git clone https://github.com/wuge-xu/patchpilot.git
+cd patchpilot
+pip install -r requirements.txt
+cp .env.example .env
+# Optional: set LLM_API_KEY (DeepSeek / OpenAI-compatible). Works offline in deterministic mode too!
+uvicorn backend.app:app --host 0.0.0.0 --port 8000
+```
+
+Open `http://localhost:8000` in your browser, select any built-in benchmark (or paste a public Python GitHub repo URL / custom code), and click **Launch Autonomous Self-Healing**.
+
+### Run with Docker
+
+```bash
+docker build -t patchpilot .
+docker run -p 8000:8000 -e LLM_API_KEY=your_key patchpilot
+```
+
+### Run Automated Test Suite
+
+```bash
+pytest -v
+```
+
+## Third-Party Disclosures (Hackathon Compliance)
+- Frameworks & libraries: FastAPI, Uvicorn, Pydantic v2, HTTPX, OpenAI Python SDK, Pytest.
+- Foundation model APIs: Supports DeepSeek (`deepseek-chat`) and any OpenAI-compatible LLM endpoint; includes deterministic offline verification fallback.
+- Developed originally during the Dec 1 – Dec 7, 2026 Zyrelyx Global AI Hackathon sprint window.
