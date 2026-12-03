@@ -2,6 +2,8 @@
 
 > Built for the **Zyrelyx Global AI Hackathon (Dec 1 – Dec 7, 2026)**.
 
+![PatchPilot Live Multi-Agent War Room](docs/demo_war_room.png)
+
 PatchPilot is a closed-loop, multi-agent engineering system that diagnoses security vulnerabilities and failing invariants in Python codebases, synthesizes minimal surgical patches, prevents LLM test-tampering, and **verifies every fix inside an isolated `pytest` sandbox with bounded self-healing retries**.
 
 ## Why PatchPilot Is Not a Generic LLM Wrapper
