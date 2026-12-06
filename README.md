@@ -1,3 +1,6 @@
+> **Try Live Browser AI Patch Risk Auditor (Zero Install, 100% Client-Side):** https://wuge-xu.github.io/patch-guard.html
+> **Commercial PatchPilot + ContractLens AI Audit Kit (\):** https://chatterbox457.gumroad.com/l/lxddv
+
 # PatchPilot — Autonomous Multi-Agent Code Verification & Self-Healing Patch Engine
 
 
