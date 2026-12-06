@@ -1,10 +1,10 @@
 > **Try Live Browser AI Patch Risk Auditor (Zero Install, 100% Client-Side):** https://wuge-xu.github.io/patch-guard.html
-> **Commercial PatchPilot + ContractLens AI Audit Kit (\):** https://chatterbox457.gumroad.com/l/lxddv
+> **Commercial PatchPilot + ContractLens AI Audit Kit ($24):** https://chatterbox457.gumroad.com/l/lxddv
 
 # PatchPilot — Autonomous Multi-Agent Code Verification & Self-Healing Patch Engine
 
 
-> **Pro Commercial Kits & Support**: Looking for ready-to-deploy ZIP bundles, pre-verified test suites, and commercial-use templates? Check out our [Gumroad Engineering Store](https://chatterbox457.gumroad.com) ([\PLE-VerifyPro Suite\](https://chatterbox457.gumroad.com/l/nszjie) · [\Python Automation & Data QA Kit\](https://chatterbox457.gumroad.com/l/yuapxa)) or support on [Ko-fi](https://ko-fi.com/wugexu).
+> **Pro Commercial Kits & Support**: Looking for ready-to-deploy ZIP bundles, pre-verified test suites, and commercial-use templates? Check out our [Gumroad Engineering Store](https://chatterbox457.gumroad.com) ([PLE-VerifyPro Suite ($29)](https://chatterbox457.gumroad.com/l/nszjie) · [Python Automation & Data QA Kit ($19)](https://chatterbox457.gumroad.com/l/yuapxa)) or support on [Ko-fi](https://ko-fi.com/wugexu).
 
 > Built for the **Zyrelyx Global AI Hackathon (Dec 1 – Dec 7, 2026)**.
 
@@ -71,3 +71,24 @@ pytest -v
 - Frameworks & libraries: FastAPI, Uvicorn, Pydantic v2, HTTPX, OpenAI Python SDK, Pytest.
 - Foundation model APIs: Supports DeepSeek (`deepseek-chat`) and any OpenAI-compatible LLM endpoint; includes deterministic offline verification fallback.
 - Developed originally during the Dec 1 – Dec 7, 2026 Zyrelyx Global AI Hackathon sprint window.
+
+---
+
+## $95 · 48-Hour Done-for-You AI PR & CI Patch Gate Deployment (Fixed Scope)
+
+Want PatchPilot's anti-regression ruleset enforcing every AI-generated PR in your Python/TS repository within 48 hours?
+
+| Stage | What Changes |
+|---|---|
+| **Before** | AI coding PRs silently slip hardcoded secrets, `shell=True`, `verify=False`, or deleted unit tests onto `main`. |
+| **After (48h Delivery)** | Automated GitHub Actions diff risk gate + custom org rule pack + isolated `pytest` sandbox checks on every PR. |
+
+**Fixed Deliverables**:
+- Clean GitHub PR / workflow integrating PatchPilot diff checks into your CI
+- Custom security & test-tampering rules tuned to your stack + 100% passing `pytest` suite
+- **1 sample repo acceptance audit** + **1 free revision**
+
+- **Order / Inquire ($95 Fixed Scope, 48h)**: https://www.fiverr.com/s/wbDdYj8
+- **Ko-fi Shop / Direct PayPal Checkout (0% Fee · $15–$49 Kits)**: https://ko-fi.com/wugexu/shop
+- **Gumroad Self-Serve Kits**: [AI Audit & PatchPilot Kit ($24)](https://chatterbox457.gumroad.com/l/lxddv) · [Complete 4-Kit Bundle ($49 · Save $38)](https://chatterbox457.gumroad.com/l/jcahyn)
+- **Live Browser Diff Auditor (Zero Uploads)**: https://wuge-xu.github.io/patch-guard.html
