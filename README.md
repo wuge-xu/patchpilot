@@ -1,5 +1,8 @@
 # PatchPilot — Autonomous Multi-Agent Code Verification & Self-Healing Patch Engine
 
+
+> **Pro Commercial Kits & Support**: Looking for ready-to-deploy ZIP bundles, pre-verified test suites, and commercial-use templates? Check out our [Gumroad Engineering Store](https://chatterbox457.gumroad.com) ([\PLE-VerifyPro Suite\](https://chatterbox457.gumroad.com/l/nszjie) · [\Python Automation & Data QA Kit\](https://chatterbox457.gumroad.com/l/yuapxa)) or support on [Ko-fi](https://ko-fi.com/wugexu).
+
 > Built for the **Zyrelyx Global AI Hackathon (Dec 1 – Dec 7, 2026)**.
 
 ![PatchPilot Live Multi-Agent War Room](docs/demo_war_room.png)
